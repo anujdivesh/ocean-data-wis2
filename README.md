@@ -6,6 +6,7 @@ setup, data and push job.
 | Folder | Source | What runs |
 |---|---|---|
 | [wis2/](wis2/) | WMO WIS2 global brokers (ocean subscriptions) | Docker downloader (always on) + hourly ERDDAP push (cron) |
+| [cosppac_tide_gauge/](cosppac_tide_gauge/) | COSPPAC sea level API (46 tide gauges, 1-minute) | hourly fetch at :15 (cron); published inside `wis2_ocean_pacific` by the WIS2 push - see [SETUP.txt](cosppac_tide_gauge/SETUP.txt) |
 
 ---
 

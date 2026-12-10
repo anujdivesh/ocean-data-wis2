@@ -1,0 +1,43 @@
+COSPPAC TIDE GAUGES -> ERDDAP (inside wis2_ocean_pacific)
+=========================================================
+
+What it does:
+  Every hour at :15 it calls the COSPPAC sea level API for all 46 stations,
+  keeps the last 30 days of 1-minute readings in data/store/.
+  The WIS2 push at :25 adds them to the ERDDAP dataset wis2_ocean_pacific
+  as platform_type "Tide gauge" (station = cosppac:<station number>).
+
+  API:      https://sea-level-dev.cosppac.cloud/api
+  Columns:  SL = water level (m, station datum), SST = water temp, AT = air temp,
+            SLP = pressure, W = wind speed (m/s), D = wind direction
+
+Needs: the WIS2 setup in ../wis2 already running (it does the ERDDAP upload).
+
+
+SETUP (on the server)
+=====================
+    cd /home/divesha/ocean-data-wis2
+    git pull
+    cd cosppac_tide_gauge
+    ./setup.sh
+    .venv/bin/python fetch_cosppac.py --days 30      (first load, about 20-30 minutes)
+    ./setup.sh --cron
+    crontab -l                                       (line with :15 fetch_cosppac.py)
+
+The next WIS2 push (:25) sends the tide gauges to ERDDAP.
+
+
+CHECK
+=====
+    tail -5 /home/divesha/ocean-data-wis2/cosppac_tide_gauge/fetch.log      (one line per hour)
+    tail -5 /home/divesha/ocean-data-wis2/wis2/ocean_pipeline/push.log      (shows Tide gauge=...)
+
+
+OTHER
+=====
+    .venv/bin/python fetch_cosppac.py --refresh-stations    (download the station list again)
+    .venv/bin/python fetch_cosppac.py --days 30              (refill the last 30 days)
+
+Stop:  crontab -e  and put # in front of the fetch_cosppac.py line.
+       The tide gauges leave ERDDAP once their data is older than 30 days
+       (or right away: rm -rf data/store and wait for the next :25 push).

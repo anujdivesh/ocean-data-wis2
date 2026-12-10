@@ -93,3 +93,7 @@ docker-compose-dev.yaml
 /wis2/ocean_pipeline/work/
 /wis2/ocean_pipeline/out/
 /wis2/ocean_pipeline/erddap_out/
+
+## COSPPAC tide gauge fetcher (generated) ##
+/cosppac_tide_gauge/.venv/
+/cosppac_tide_gauge/data/

@@ -1,81 +1,97 @@
-WIS2 DOWNLOADS - SETUP AND SCHEDULE
+WIS2 DOWNLOADS - SETUP, RUN, BACKUP
 ===================================
 
+Server:  portal2-airflow   (user divesha)
+Folder:  /home/divesha/ocean-data-wis2
+GitHub:  https://github.com/anujdivesh/ocean-data-wis2
+
 Two parts:
-  1. Downloader (Docker)  - runs all the time, deletes downloads older than 3 days
+  1. Downloader (Docker)  - runs all the time, keeps 3 days of downloads
   2. ERDDAP push (cron)   - every hour at :25, sends new data to ocean-erddap
+                            (WIS2 tide gauges are left out; COSPPAC tide gauges
+                             are added from ../cosppac_tide_gauge, see its SETUP.txt)
 
-Needs: git, Docker (with "docker compose"), Python 3.10+
 
+SETUP (new server)
+==================
 
-1. CLONE THE REPO (new server)
-------------------------------
-    cd /data
+1. Clone
+    cd /home/divesha
     git clone https://github.com/anujdivesh/ocean-data-wis2.git
-    cd /data/ocean-data-wis2/wis2
+    cd ocean-data-wis2/wis2
 
-
-2. UNPACK THE DATA + COPY THE TWO PASSWORD FILES
-------------------------------------------------
-Data and subscriptions (in git):
-    cd /data/ocean-data-wis2/wis2
+2. Unpack the data (last backup)
     tar -xzpf seed/wis2-seed.tar.gz
+    (the "Ignoring unknown extended header" warnings are harmless)
 
-The two password files are not in git (the repo is public). Copy them from the Mac:
-    scp /Users/anujdivesh/Desktop/django/wis2downloader/wis2/.env <user>@<new-server>:/data/ocean-data-wis2/wis2/
-    scp /Users/anujdivesh/Desktop/django/wis2downloader/wis2/ocean_pipeline/push.env <user>@<new-server>:/data/ocean-data-wis2/wis2/ocean_pipeline/
-
-On the new server:
+3. Copy the 2 password files from the Mac (they are not in GitHub)
+   On the Mac:
+    scp /Users/anujdivesh/Desktop/django/wis2downloader/wis2/.env divesha@<server>:/home/divesha/ocean-data-wis2/wis2/
+    scp /Users/anujdivesh/Desktop/django/wis2downloader/wis2/ocean_pipeline/push.env divesha@<server>:/home/divesha/ocean-data-wis2/wis2/ocean_pipeline/
+   On the server:
     chmod 600 .env ocean_pipeline/push.env
 
-
-3. SET YOUR USER IN .env
-------------------------
-    id -u                           (your user id,  e.g. 1001)
-    id -g                           (your group id, e.g. 1001)
-    nano .env                       (put them in WIS2DOWNLOADER_UID= and WIS2DOWNLOADER_GID=)
+4. Set your user id in .env
+    id -u; id -g                    (e.g. 1001 and 1001)
+    sed -i 's/^WIS2DOWNLOADER_UID=.*/WIS2DOWNLOADER_UID="1001"/; s/^WIS2DOWNLOADER_GID=.*/WIS2DOWNLOADER_GID="1001"/' .env
     mkdir -p downloads
 
-
-4. START THE DOWNLOADER
------------------------
+5. Start the downloader
     docker compose up -d --build
-    docker compose ps               (all should say "Up")
-    docker compose logs subscription-manager | grep Restored     (should say "Restored 46 subscription(s)")
+    docker compose logs subscription-manager | grep Restored         (should say "Restored 46 subscription(s)")
 
-
-5. SET UP THE ERDDAP PUSH
--------------------------
-    cd /data/ocean-data-wis2/wis2/ocean_pipeline
+6. Wait 5 minutes, then test the ERDDAP push
+    find downloads/ocean -type f | wc -l                              (should be more than 0)
+    cd ocean_pipeline
     ./setup_erddap.sh
-    ./push_erddap.sh --dry-run -v   (test, uploads nothing)
-    ./push_erddap.sh -v             (real run)
+    ./push_erddap.sh --dry-run -v                                     (test, uploads nothing)
+    ./push_erddap.sh -v                                               (real run)
 
-
-6. SCHEDULE IT
---------------
+7. Schedule it
     ./setup_erddap.sh --cron
-    crontab -l                      (check the line is there)
+    crontab -l                                                        (line with :25 push_erddap.sh)
 
 
-7. CHECK IT IS WORKING (next hour)
-----------------------------------
-    cd /data/ocean-data-wis2/wis2
-    docker compose ps
-    tail -20 ocean_pipeline/push.log
+CHECK IT IS RUNNING
+===================
+    cd /home/divesha/ocean-data-wis2/wis2
+    docker compose ps                                                 (all "Up")
+    tail -5 ocean_pipeline/push.log                                   (one block per hour)
+
+push.log only appears after the first cron run (next :25).
 
 
-UPDATE (after pushing changes to GitHub)
-----------------------------------------
-    cd /data/ocean-data-wis2
+BACKUP THE DATA TO GITHUB
+=========================
+Saves the subscriptions + last 30 days of data, so a new server can start
+from this point (step 2 above). Do it now and then (e.g. once a month),
+not at :25 when the push runs. Each backup adds about 80 MB to the repo.
+
+    cd /home/divesha/ocean-data-wis2/wis2
+    git pull
+    tar -czpf seed/wis2-seed.tar.gz --exclude 'ocean_pipeline/data/last_run.log' --exclude 'ocean_pipeline/data/.push_erddap_*' subscriptions/subscriptions.json ocean_pipeline/data ocean_pipeline/erddap_out
+    git add seed/wis2-seed.tar.gz
+    git commit -m "data backup $(date -u +%Y-%m-%d)"
+    git push
+
+(git push asks for your GitHub username and a personal access token)
+Never add .env or push.env to git - the repo is public.
+
+
+UPDATE THE CODE
+===============
+    cd /home/divesha/ocean-data-wis2
     git pull
     cd wis2
     docker compose up -d --build
     ocean_pipeline/setup_erddap.sh
 
+Do NOT unpack seed/wis2-seed.tar.gz again on a running server - it would
+put the data back to the date of the backup.
+
 
 STOP
-----
+====
     crontab -e                      (put # in front of the push_erddap.sh line)
-    cd /data/ocean-data-wis2/wis2
+    cd /home/divesha/ocean-data-wis2/wis2
     docker compose down
