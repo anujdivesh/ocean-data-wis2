@@ -33,6 +33,7 @@ __pycache__/
 # **CRITICAL**: Never commit files containing secrets!
 .env
 *.env
+!default.env
 
 ---
 

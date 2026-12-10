@@ -44,8 +44,8 @@ The commands below use `docker compose`; with the older standalone tool, type `d
 ## 1. Get the code
 
 ```bash
-git clone <this repo> /data/ocean-downloads      # or rsync it from another machine
-cd /data/ocean-downloads/wis2
+git clone https://github.com/anujdivesh/ocean-data-wis2.git /data/ocean-data-wis2
+cd /data/ocean-data-wis2/wis2
 ```
 
 ## 2. Settings (`wis2/.env`)
@@ -57,7 +57,7 @@ cd /data/ocean-downloads/wis2
 cd <old>/wis2      # on opmthredds: /data/wis2downloader
 tar -czpf ~/wis2-state.tar.gz .env subscriptions ocean_pipeline/push.env ocean_pipeline/data ocean_pipeline/erddap_out
 # on the new server
-cd /data/ocean-downloads/wis2 && tar -xzpf ~/wis2-state.tar.gz
+cd /data/ocean-data-wis2/wis2 && tar -xzpf ~/wis2-state.tar.gz
 ```
 
 Then in `.env` check `WIS2DOWNLOADER_UID` / `WIS2DOWNLOADER_GID` (`id -u`, `id -g` of the user that owns
@@ -141,7 +141,7 @@ crontab -l                       # check the line is there
 Or add the line yourself with `crontab -e`:
 
 ```
-25 * * * * /data/ocean-downloads/wis2/ocean_pipeline/push_erddap.sh >> /data/ocean-downloads/wis2/ocean_pipeline/push.log 2>&1
+25 * * * * /data/ocean-data-wis2/wis2/ocean_pipeline/push_erddap.sh >> /data/ocean-data-wis2/wis2/ocean_pipeline/push.log 2>&1
 ```
 
 ## 6. Check it is working

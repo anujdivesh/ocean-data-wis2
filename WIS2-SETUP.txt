@@ -5,51 +5,81 @@ Two parts:
   1. Downloader (Docker)  - runs all the time, deletes downloads older than 3 days
   2. ERDDAP push (cron)   - every hour at :25, sends new data to ocean-erddap
 
+Needs: git, Docker (with "docker compose"), Python 3.10+
 
-1. COPY FILES FROM THE OLD SERVER
----------------------------------
-On the old server:
+
+1. CLONE THE REPO (new server)
+------------------------------
+    cd /data
+    git clone https://github.com/anujdivesh/ocean-data-wis2.git
+    cd /data/ocean-data-wis2/wis2
+
+
+2. COPY SETTINGS + DATA FROM THE OLD SERVER (opmthredds)
+-------------------------------------------------------
+These are not in GitHub (passwords and data).
+
+On opmthredds - stop it first:
     crontab -e                      (put # in front of the push_erddap.sh line)
     cd /data/wis2downloader
     docker compose down
     tar -czpf ~/wis2-state.tar.gz .env subscriptions ocean_pipeline/push.env ocean_pipeline/data ocean_pipeline/erddap_out
 
 On the new server:
-    cd /data/ocean-downloads/wis2
-    scp <user>@<old-server>:~/wis2-state.tar.gz .
+    cd /data/ocean-data-wis2/wis2
+    scp <user>@opmthredds.gem.spc.int:~/wis2-state.tar.gz .
     tar -xzpf wis2-state.tar.gz
+    rm wis2-state.tar.gz
+    sed -i 's/^WIS2_DOWNLOADS=/#WIS2_DOWNLOADS=/' ocean_pipeline/push.env
 
 
-2. START THE DOWNLOADER
+3. SET YOUR USER IN .env
+------------------------
+    id -u                           (your user id,  e.g. 1001)
+    id -g                           (your group id, e.g. 1001)
+    nano .env                       (put them in WIS2DOWNLOADER_UID= and WIS2DOWNLOADER_GID=)
+    mkdir -p downloads
+
+
+4. START THE DOWNLOADER
 -----------------------
-    cd /data/ocean-downloads/wis2
     docker compose up -d --build
     docker compose ps               (all should say "Up")
+    docker compose logs subscription-manager | grep Restored     (should say "Restored 46 subscription(s)")
 
 
-3. SET UP THE ERDDAP PUSH
+5. SET UP THE ERDDAP PUSH
 -------------------------
-    cd /data/ocean-downloads/wis2/ocean_pipeline
+    cd /data/ocean-data-wis2/wis2/ocean_pipeline
     ./setup_erddap.sh
     ./push_erddap.sh --dry-run -v   (test, uploads nothing)
     ./push_erddap.sh -v             (real run)
 
 
-4. SCHEDULE IT
+6. SCHEDULE IT
 --------------
     ./setup_erddap.sh --cron
     crontab -l                      (check the line is there)
 
 
-5. CHECK IT IS WORKING
-----------------------
-    cd /data/ocean-downloads/wis2
+7. CHECK IT IS WORKING (next hour)
+----------------------------------
+    cd /data/ocean-data-wis2/wis2
     docker compose ps
     tail -20 ocean_pipeline/push.log
+
+
+UPDATE (after pushing changes to GitHub)
+----------------------------------------
+    cd /data/ocean-data-wis2
+    git pull
+    cd wis2
+    docker compose up -d --build
+    ocean_pipeline/setup_erddap.sh
 
 
 STOP
 ----
     crontab -e                      (put # in front of the push_erddap.sh line)
-    cd /data/ocean-downloads/wis2
+    cd /data/ocean-data-wis2/wis2
     docker compose down
