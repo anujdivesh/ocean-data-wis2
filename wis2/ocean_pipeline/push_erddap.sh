@@ -29,6 +29,7 @@
 #   WIS2_ERDDAP_FILE_DIR  the data folder as the ERDDAP server sees it, used in datasets.xml (default /datasets/wis2_ocean)
 #   WIS2_REGION           area published to ERDDAP: min_lon,max_lon (0-360),min_lat,max_lat (default 100,300,-45,45)
 #   WIS2_ERDDAP_EXTRAS    1 = also the profiles + stations companion datasets (default), 0 = only wis2_ocean_pacific
+#   WIS2_EXCLUDE_TYPES    platform types left out of ERDDAP, comma-separated (default "Tide gauge"; empty = none)
 #   PYTHON                default ./.venv/bin/python (made by setup_erddap.sh)
 #
 # Cron, hourly at :25 (crontab -e):
@@ -45,7 +46,7 @@ die() { log "ERROR: $*" >&2; exit 1; }
 
 # --- settings: environment wins over push.env --------------------------------------------------------------
 SETTINGS=(WIS2_DOWNLOADS ERDDAP_PUSH_USER ERDDAP_PUSH_PASSWORD ERDDAP_PUSH_URL WIS2_KEEP_DAYS WIS2_CLEAN_DOWNLOADS
-          WIS2_DATA_DIR ERDDAP_REPO WIS2_ERDDAP_FILE_DIR WIS2_REGION WIS2_ERDDAP_EXTRAS PYTHON)
+          WIS2_DATA_DIR ERDDAP_REPO WIS2_ERDDAP_FILE_DIR WIS2_REGION WIS2_ERDDAP_EXTRAS WIS2_EXCLUDE_TYPES PYTHON)
 ENVFILE="${WIS2_PUSH_ENV:-$HERE/push.env}"
 if [ -f "$ENVFILE" ]; then
   case "$(ls -l "$ENVFILE")" in -???r?????*|-??????r???*) log "WARNING: $ENVFILE is readable by others: chmod 600 $ENVFILE" ;; esac
@@ -63,6 +64,7 @@ export ERDDAP_REPO="${ERDDAP_REPO:-$HERE/erddap_out}"
 export WIS2_ERDDAP_FILE_DIR="${WIS2_ERDDAP_FILE_DIR:-/datasets/wis2_ocean}"
 export WIS2_REGION="${WIS2_REGION:-100,300,-45,45}"
 export WIS2_ERDDAP_EXTRAS="${WIS2_ERDDAP_EXTRAS:-1}"
+export WIS2_EXCLUDE_TYPES="${WIS2_EXCLUDE_TYPES-Tide gauge}"
 if [ -z "${PYTHON:-}" ]; then
   for p in "$HERE/.venv/bin/python"; do
     [ -x "$p" ] && { PYTHON="$p"; break; }
@@ -86,7 +88,7 @@ while [ $# -gt 0 ]; do
     --mark-sent) MARK=true; FETCH=false ;;
     --backfill) STORE_ARGS+=(--backfill) ;;
     --rebuild) EXPORT_ARGS+=(--rebuild) ;;
-    -h|--help) sed -n '2,33p' "$SELF" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,34p' "$SELF" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) die "unknown option: $1 (see --help)" ;;
   esac
   shift
