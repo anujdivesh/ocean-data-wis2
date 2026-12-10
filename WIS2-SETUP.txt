@@ -15,22 +15,18 @@ Needs: git, Docker (with "docker compose"), Python 3.10+
     cd /data/ocean-data-wis2/wis2
 
 
-2. COPY SETTINGS + DATA FROM THE OLD SERVER (opmthredds)
--------------------------------------------------------
-These are not in GitHub (passwords and data).
+2. UNPACK THE DATA + COPY THE TWO PASSWORD FILES
+------------------------------------------------
+Data and subscriptions (in git):
+    cd /data/ocean-data-wis2/wis2
+    tar -xzpf seed/wis2-seed.tar.gz
 
-On opmthredds - stop it first:
-    crontab -e                      (put # in front of the push_erddap.sh line)
-    cd /data/wis2downloader
-    docker compose down
-    tar -czpf ~/wis2-state.tar.gz .env subscriptions ocean_pipeline/push.env ocean_pipeline/data ocean_pipeline/erddap_out
+The two password files are not in git (the repo is public). Copy them from the Mac:
+    scp /Users/anujdivesh/Desktop/django/wis2downloader/wis2/.env <user>@<new-server>:/data/ocean-data-wis2/wis2/
+    scp /Users/anujdivesh/Desktop/django/wis2downloader/wis2/ocean_pipeline/push.env <user>@<new-server>:/data/ocean-data-wis2/wis2/ocean_pipeline/
 
 On the new server:
-    cd /data/ocean-data-wis2/wis2
-    scp <user>@opmthredds.gem.spc.int:~/wis2-state.tar.gz .
-    tar -xzpf wis2-state.tar.gz
-    rm wis2-state.tar.gz
-    sed -i 's/^WIS2_DOWNLOADS=/#WIS2_DOWNLOADS=/' ocean_pipeline/push.env
+    chmod 600 .env ocean_pipeline/push.env
 
 
 3. SET YOUR USER IN .env
