@@ -1,0 +1,73 @@
+WIS2 ships -> instrument_sys (https://ocean-obs-api.spc.int/insitu)
+====================================================================
+
+What it does
+------------
+sync_stations.py copies the ships on WIS2 ERDDAP into instrument_sys and keeps them up to date:
+  - new ship on ERDDAP            -> created
+  - ship moved / changed           -> updated
+  - no report for 30 days          -> set inactive (kept, never deleted)
+  - reports again                  -> set active again
+It never creates duplicates and never deletes anything.
+Nothing runs unless you name a type with --type. For now we only use: --type Ship
+
+
+1. One-time setup
+-----------------
+cd /Users/anujdivesh/Desktop/django/wis2downloader/instrument_sys
+
+Save the API token (replace PASTE_TOKEN_HERE):
+printf '%s\n' 'PASTE_TOKEN_HERE' > insitu.token
+chmod 600 insitu.token
+
+
+2. Check what it would change (changes nothing)
+-----------------------------------------------
+python3 sync_stations.py --type Ship --dry-run
+
+
+3. Run it once by hand
+----------------------
+python3 sync_stations.py --type Ship -v
+
+The last line should say: done: N ok, 0 failed
+
+
+4. Add it to cron (every hour at :45)
+-------------------------------------
+crontab -e
+
+Add this line, save and close:
+45 * * * * cd /Users/anujdivesh/Desktop/django/wis2downloader/instrument_sys && /usr/bin/python3 sync_stations.py --type Ship >> sync_stations.log 2>&1
+
+Check it is there:
+crontab -l
+
+
+5. Check it is working
+----------------------
+tail sync_stations.log
+
+Count the ships in the API:
+curl -s "https://ocean-obs-api.spc.int/insitu/stations/?project=WIS2" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len(d), "stations,", sum(s["is_active"] for s in d), "active")'
+
+
+To stop it
+----------
+crontab -e   and delete the line.
+
+
+Later: other types
+------------------
+Do not do this yet. When ready, try one type at a time, e.g.:
+python3 sync_stations.py --type "Moored buoy" --dry-run
+python3 sync_stations.py --type "Moored buoy" -v
+Then add  --type "Moored buoy"  to the cron line (keep --type Ship).
+Types: Ship, "Drifting buoy", "Moored buoy", "Wave buoy", "Coastal station", "DART tsunami buoy"
+
+
+Notes
+-----
+- Do not paste the "#" comments from other docs into zsh; run the commands as shown here.
+- If the machine is behind a proxy that inspects TLS, add  SSL_CERT_FILE=/path/to/ca.pem  before python3.
+- Only one run at a time: if a run is still going, the next one just exits.
