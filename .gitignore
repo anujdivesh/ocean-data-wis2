@@ -1,0 +1,94 @@
+## General OS and Editor Files ##
+.DS_Store
+*.swp
+*~
+*.old
+.idea/
+.vscode/
+tasks.md
+CLAUDE.md
+---
+
+## Python/Flask Files and Folders ##
+# Virtual Environment
+.venv/
+venv/
+env/
+/htmlcov/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+/dist/
+/build/
+
+---
+
+## Docker/Compose Files and Folders ##
+# Build cache and temporary data
+/tmp/
+
+# Environment files with secrets
+# **CRITICAL**: Never commit files containing secrets!
+.env
+*.env
+
+---
+
+## Generated docs output ##
+/site/
+
+---
+
+## Runtime Data and Logs ##
+# Logs
+*.log
+/logs/
+
+# Downloaded data
+/wis2/downloads/
+
+# Subscriptions backup file
+/wis2/subscriptions/
+
+# Celery
+# Celery worker state files (PID files, etc.)
+*.pid
+
+# Valkey
+# Valkey persistence data (if mounted)
+# Adjust path if your Docker volume mount is different
+/data/
+/valkey/data/
+appendonly.aof
+dump.rdb
+
+# Database (e.g., SQLite, if used for testing or dev)
+*.db
+*.sqlite
+/database/
+
+# AI related files
+.claude/
+.curser/
+.gemini/
+
+.github/setup.js
+
+# Local docs translation helper
+
+
+# Stale package consolidation copy (#55, v2)
+/wis2/modules/wis2downloader/
+
+*.pptx
+docker-compose-dev.yaml
+
+---
+
+## WIS2 ocean pipeline (generated output, kept out of git) ##
+/wis2/ocean_pipeline/data/
+/wis2/ocean_pipeline/work/
+/wis2/ocean_pipeline/out/
+/wis2/ocean_pipeline/erddap_out/

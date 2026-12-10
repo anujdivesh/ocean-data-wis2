@@ -1,0 +1,278 @@
+{
+  "cache/a/wis2/+/data/core/ocean/surface-based-observations/#": {
+    "a6c9835a-b482-4d12-b440-25e7cff2bff2": {
+      "filter": {},
+      "save_path": "ocean/wis2"
+    }
+  },
+  "cache/a/wis2/+/data/core/weather/surface-based-observations/fixed-marine-platforms/#": {
+    "8b0fcc22-f6ab-4c5d-9e33-13d93cfb126a": {
+      "filter": {},
+      "save_path": "ocean/marine-weather/fixed-marine-platforms"
+    }
+  },
+  "cache/a/wis2/+/data/core/weather/surface-based-observations/ship/#": {
+    "67ee6f75-8fc1-4a0d-93a2-944e31891b3a": {
+      "filter": {},
+      "save_path": "ocean/marine-weather/ship"
+    }
+  },
+  "cache/a/wis2/+/data/core/weather/surface-based-observations/temp-ship/#": {
+    "649a1fd2-3f97-429b-a2a9-69012f003e39": {
+      "filter": {},
+      "save_path": "ocean/marine-weather/temp-ship"
+    }
+  },
+  "cache/a/wis2/+/data/core/weather/surface-based-observations/wind-profile-ship/#": {
+    "6c67fa44-4191-4851-a639-87d1642e0e95": {
+      "filter": {},
+      "save_path": "ocean/marine-weather/wind-profile-ship"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/I/O/#": {
+    "4d46a785-cd19-4b57-bbde-981860a8003a": {
+      "filter": {},
+      "save_path": "ocean/gts/IO"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/I/S/S/#": {
+    "2252fe0c-dfe5-4d48-aa05-31e088c5b5f5": {
+      "filter": {},
+      "save_path": "ocean/gts/ISS"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/S/I/V/#": {
+    "01d3a880-cdf6-43d1-b954-b947579b5752": {
+      "filter": {},
+      "save_path": "ocean/gts/SIV"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/S/M/V/#": {
+    "b4181372-5225-44b2-8024-b99f54a6ed0c": {
+      "filter": {},
+      "save_path": "ocean/gts/SMV"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/S/N/V/#": {
+    "872d52d0-b77a-4d11-bd35-fbcb49dea8aa": {
+      "filter": {},
+      "save_path": "ocean/gts/SNV"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/S/O/#": {
+    "cb98c0fb-56b8-4c79-966e-6396b074250e": {
+      "filter": {},
+      "save_path": "ocean/gts/SO"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/S/S/#": {
+    "f171f32f-4a13-4cab-921d-cf8346b8b7c6": {
+      "filter": {},
+      "save_path": "ocean/gts/SS"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/S/T/#": {
+    "5cdbc276-0c1f-4f5d-98e7-8283a719318d": {
+      "filter": {},
+      "save_path": "ocean/gts/ST"
+    }
+  },
+  "cache/a/wis2/de-dwd-gts-to-wis2/data/core/S/Z/#": {
+    "85eb39e0-3c1b-4ce5-b378-901b7ff8e251": {
+      "filter": {},
+      "save_path": "ocean/gts/SZ"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/I/O/#": {
+    "b77ecd2c-01c3-4bcf-a2fe-d92485f81ef4": {
+      "filter": {},
+      "save_path": "ocean/gts/IO"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/I/S/S/#": {
+    "52162322-7d4b-4260-8656-81778e8001c1": {
+      "filter": {},
+      "save_path": "ocean/gts/ISS"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/S/I/V/#": {
+    "05d0f9e2-6639-4bc5-bcad-0e3ff5519308": {
+      "filter": {},
+      "save_path": "ocean/gts/SIV"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/S/M/V/#": {
+    "6c77e47e-c9ad-4ab7-b3ed-37afe1aa3049": {
+      "filter": {},
+      "save_path": "ocean/gts/SMV"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/S/N/V/#": {
+    "80b5e3e7-a474-4e92-ae4c-85f148150142": {
+      "filter": {},
+      "save_path": "ocean/gts/SNV"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/S/O/#": {
+    "954c5d91-ea54-4477-9720-68e75ca32a1d": {
+      "filter": {},
+      "save_path": "ocean/gts/SO"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/S/S/#": {
+    "419c1311-a822-4ba8-a86f-8a31e321d479": {
+      "filter": {},
+      "save_path": "ocean/gts/SS"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/S/T/#": {
+    "f26fe71e-f724-4ca9-a97b-95ee8e321101": {
+      "filter": {},
+      "save_path": "ocean/gts/ST"
+    }
+  },
+  "cache/a/wis2/jp-jma-gts-to-wis2/data/core/S/Z/#": {
+    "cc8e50f7-ff3d-4494-b498-dff4a2260de6": {
+      "filter": {},
+      "save_path": "ocean/gts/SZ"
+    }
+  },
+  "origin/a/wis2/+/data/recommended/ocean/surface-based-observations/#": {
+    "cde8e675-1772-4e71-b052-49f2828bbe6f": {
+      "filter": {},
+      "save_path": "ocean/wis2"
+    }
+  },
+  "origin/a/wis2/+/data/recommended/weather/surface-based-observations/fixed-marine-platforms/#": {
+    "6be4f13b-7cfe-4fff-a709-432e95797402": {
+      "filter": {},
+      "save_path": "ocean/marine-weather/fixed-marine-platforms"
+    }
+  },
+  "origin/a/wis2/+/data/recommended/weather/surface-based-observations/ship/#": {
+    "f9cf012f-9f15-4858-8d62-e2aa73626805": {
+      "filter": {},
+      "save_path": "ocean/marine-weather/ship"
+    }
+  },
+  "origin/a/wis2/+/data/recommended/weather/surface-based-observations/temp-ship/#": {
+    "1cc62a3c-b93f-467a-b4e3-0aa8e1e56180": {
+      "filter": {},
+      "save_path": "ocean/marine-weather/temp-ship"
+    }
+  },
+  "origin/a/wis2/+/data/recommended/weather/surface-based-observations/wind-profile-ship/#": {
+    "081a08da-d566-436d-8802-1ab3654cda69": {
+      "filter": {},
+      "save_path": "ocean/marine-weather/wind-profile-ship"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/I/O/#": {
+    "70a5bd9c-a7b1-421f-a5dd-2e2b4facd20e": {
+      "filter": {},
+      "save_path": "ocean/gts/IO"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/I/S/S/#": {
+    "348d46ae-ca74-4932-83c5-01e377d7d0c8": {
+      "filter": {},
+      "save_path": "ocean/gts/ISS"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/S/I/V/#": {
+    "80ee7028-153c-4753-9866-38c798125dfe": {
+      "filter": {},
+      "save_path": "ocean/gts/SIV"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/S/M/V/#": {
+    "e6b960b8-bd01-483f-b8df-fb4e34b9eb34": {
+      "filter": {},
+      "save_path": "ocean/gts/SMV"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/S/N/V/#": {
+    "9c8738fa-9fb0-4108-a055-883a798fa178": {
+      "filter": {},
+      "save_path": "ocean/gts/SNV"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/S/O/#": {
+    "576c939d-21ae-441b-9bd2-37f595721637": {
+      "filter": {},
+      "save_path": "ocean/gts/SO"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/S/S/#": {
+    "e33143da-9c15-4f0b-85eb-2412bf5b2ec1": {
+      "filter": {},
+      "save_path": "ocean/gts/SS"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/S/T/#": {
+    "df106498-12d5-4383-9993-2bffa72279d8": {
+      "filter": {},
+      "save_path": "ocean/gts/ST"
+    }
+  },
+  "origin/a/wis2/de-dwd-gts-to-wis2/data/recommended/S/Z/#": {
+    "b7638a4d-8b34-43f0-8550-cab574fd0aed": {
+      "filter": {},
+      "save_path": "ocean/gts/SZ"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/I/O/#": {
+    "f1fa6ce0-3fc9-4995-b1a5-6a37ef2c495f": {
+      "filter": {},
+      "save_path": "ocean/gts/IO"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/I/S/S/#": {
+    "cda8f37b-fc8c-4f48-9a22-b9630a83362e": {
+      "filter": {},
+      "save_path": "ocean/gts/ISS"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/S/I/V/#": {
+    "6af13814-d0b5-4648-a590-1409c9ae8d8c": {
+      "filter": {},
+      "save_path": "ocean/gts/SIV"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/S/M/V/#": {
+    "9f562bfa-53d4-4f92-a5bc-0cbaf128b61c": {
+      "filter": {},
+      "save_path": "ocean/gts/SMV"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/S/N/V/#": {
+    "00528438-bbe0-40ac-8510-6ef128d65f34": {
+      "filter": {},
+      "save_path": "ocean/gts/SNV"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/S/O/#": {
+    "a1bed591-4c42-42f9-9690-a298a615a01b": {
+      "filter": {},
+      "save_path": "ocean/gts/SO"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/S/S/#": {
+    "b1ce62fe-2ea6-41a3-bd0f-5f96a6073ff3": {
+      "filter": {},
+      "save_path": "ocean/gts/SS"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/S/T/#": {
+    "28004c5b-d772-4dcb-b22f-5fcc0e42a38c": {
+      "filter": {},
+      "save_path": "ocean/gts/ST"
+    }
+  },
+  "origin/a/wis2/jp-jma-gts-to-wis2/data/recommended/S/Z/#": {
+    "e4f5440e-ae7a-4122-8de6-6cede85c50a9": {
+      "filter": {},
+      "save_path": "ocean/gts/SZ"
+    }
+  }
+}

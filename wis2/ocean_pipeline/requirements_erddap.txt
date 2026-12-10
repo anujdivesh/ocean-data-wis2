@@ -1,0 +1,6 @@
+eccodes
+numpy
+pymetdecoder
+pandas
+pyarrow
+netCDF4

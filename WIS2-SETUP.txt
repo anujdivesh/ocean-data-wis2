@@ -1,0 +1,55 @@
+WIS2 DOWNLOADS - SETUP AND SCHEDULE
+===================================
+
+Two parts:
+  1. Downloader (Docker)  - runs all the time, deletes downloads older than 3 days
+  2. ERDDAP push (cron)   - every hour at :25, sends new data to ocean-erddap
+
+
+1. COPY FILES FROM THE OLD SERVER
+---------------------------------
+On the old server:
+    crontab -e                      (put # in front of the push_erddap.sh line)
+    cd /data/wis2downloader
+    docker compose down
+    tar -czpf ~/wis2-state.tar.gz .env subscriptions ocean_pipeline/push.env ocean_pipeline/data ocean_pipeline/erddap_out
+
+On the new server:
+    cd /data/ocean-downloads/wis2
+    scp <user>@<old-server>:~/wis2-state.tar.gz .
+    tar -xzpf wis2-state.tar.gz
+
+
+2. START THE DOWNLOADER
+-----------------------
+    cd /data/ocean-downloads/wis2
+    docker compose up -d --build
+    docker compose ps               (all should say "Up")
+
+
+3. SET UP THE ERDDAP PUSH
+-------------------------
+    cd /data/ocean-downloads/wis2/ocean_pipeline
+    ./setup_erddap.sh
+    ./push_erddap.sh --dry-run -v   (test, uploads nothing)
+    ./push_erddap.sh -v             (real run)
+
+
+4. SCHEDULE IT
+--------------
+    ./setup_erddap.sh --cron
+    crontab -l                      (check the line is there)
+
+
+5. CHECK IT IS WORKING
+----------------------
+    cd /data/ocean-downloads/wis2
+    docker compose ps
+    tail -20 ocean_pipeline/push.log
+
+
+STOP
+----
+    crontab -e                      (put # in front of the push_erddap.sh line)
+    cd /data/ocean-downloads/wis2
+    docker compose down

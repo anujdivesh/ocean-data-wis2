@@ -1,0 +1,18 @@
+# Allowlist: only what the Dockerfiles copy is sent to the builder (keeps .env, data and venvs out)
+*
+!containers/requirements-frozen.txt
+!modules/shared/
+!modules/subscriber/
+!modules/subscription_manager/
+!modules/task_manager/
+
+# Never sent, even from allowed directories
+**/.env
+**/.env.*
+**/__pycache__/
+**/*.pyc
+**/*.egg-info/
+**/build/
+**/dist/
+**/.pytest_cache/
+**/tests/
